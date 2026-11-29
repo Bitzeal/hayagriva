@@ -1,3 +1,28 @@
+> **This is a fork of [typst/hayagriva](https://github.com/typst/hayagriva) 0.10.1, branch `empty-archive`.**
+>
+> **What changed:** one new feature, `empty-archive`. It implies `archive`, but compiles in no CSL
+> style and no CSL locale. Those bundled files are licensed CC-BY-SA 3.0 (share-alike), and a
+> binary that carries them carries that licence's terms. With the feature on, the API stays the
+> same, `ArchivedStyle::all()` is empty, and `by_name` / `by_id` find nothing. Everything else is
+> upstream's code. The change is in `Cargo.toml` and `src/csl/archive.rs`.
+>
+> **Risk:** with `empty-archive` on, `ArchivedStyle::get()` and `csl_id()` panic. So a Typst
+> `#bibliography` with no `style:` argument panics, because it falls back to the built-in default
+> style. Always name a style (a CSL file or bytes). A built-in style name gives Typst's "unknown
+> style" error.
+>
+> **Use it** (the `[patch]` line is needed in the root manifest of the build):
+>
+> ```toml
+> [dependencies]
+> hayagriva = { version = "0.10.1", default-features = false, features = ["empty-archive"] }
+>
+> [patch.crates-io]
+> hayagriva = { git = "https://github.com/Bitzeal/hayagriva", rev = "<commit>" }
+> ```
+>
+> Licences: unchanged, `LICENSE-MIT` and `LICENSE-APACHE` as upstream.
+
 # Hayagriva
 
 [![Build status](https://github.com/typst/hayagriva/workflows/Continuous%20integration/badge.svg)](https://github.com/typst/hayagriva/actions)

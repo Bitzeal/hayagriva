@@ -14,6 +14,8 @@ keywords = ["bibliography", "citation", "reference", "bibtex", "literature"]
 default = ["biblatex", "archive"]
 cli = ["clap", "strum"]
 archive = ["ciborium"]
+# Fork: `archive` with no CSL style or locale compiled in.
+empty-archive = ["archive"]
 csl-json = ["citationberg/json"]
 
 [dependencies]
